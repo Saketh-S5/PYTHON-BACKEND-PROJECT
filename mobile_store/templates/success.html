@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Placed</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #e7f9ff;
+            text-align: center;
+        }
+        .box {
+            width: 480px;
+            margin: auto;
+            margin-top: 80px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #007bff;
+        }
+        ul {
+            text-align: left;
+            margin-left: 80px;
+        }
+        button {
+            padding: 12px 25px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+        button:hover {
+            background: black;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>✔ Order Placed Successfully!</h1>
+    <p>Thank you, <b>{{ name }}</b>. Your mobile will be delivered to:</p>
+
+    <p><b>{{ address }}</b></p>
+
+    <h3>Items Ordered:</h3>
+
+    <ul>
+    {% for item in products %}
+        <li>{{ item.name }} — ₹{{ item.price }}</li>
+    {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('home') }}">
+        <button>Continue Shopping</button>
+    </a>
+</div>
+
+</body>
+</html>

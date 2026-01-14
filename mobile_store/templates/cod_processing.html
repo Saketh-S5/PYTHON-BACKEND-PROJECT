@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Processing Order</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef3ff;
+            text-align: center;
+            padding-top: 150px;
+        }
+        .loader {
+            margin: auto;
+            border: 8px solid #cccccc;
+            border-top: 8px solid #0077ff;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h2 {
+            margin-top: 20px;
+            color: #0077ff;
+        }
+    </style>
+
+    <!-- AUTO-REDIRECT SCRIPT (MOST IMPORTANT PART) -->
+    <script>
+        setTimeout(function() {
+            window.location.href = "/cod_success";
+        }, 3000); // 3 seconds
+    </script>
+
+</head>
+<body>
+
+<div class="loader"></div>
+<h2>Processing your order...</h2>
+<p>Please wait a moment.</p>
+
+</body>
+</html>

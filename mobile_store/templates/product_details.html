@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+    <style>
+        body { font-family: Arial; background: #f9f9f9; }
+        .box {
+            width: 600px; margin: auto; margin-top: 50px;
+            background: white; padding: 25px;
+            border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        img { width: 250px; display: block; margin: auto; }
+        h2, h3 { text-align: center; }
+        table {
+            width: 100%; margin-top: 20px;
+            border-collapse: collapse;
+        }
+        table td {
+            padding: 8px; border-bottom: 1px solid #ddd;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #28a745; color: white;
+            text-align: center; text-decoration: none;
+            border-radius: 6px; font-size: 18px;
+        }
+        .btn:hover { background: #1e7a34; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>{{ product.name }}</h2>
+
+    <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+
+    <h3>Price: ₹{{ product.price }}</h3>
+
+    <h3>Specifications</h3>
+
+    {% if specs %}
+        <table>
+            {% for key, value in specs.items() %}
+            <tr>
+                <td><strong>{{ key }}</strong></td>
+                <td>{{ value }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No specifications available.</p>
+    {% endif %}
+
+    <a class="btn" href="{{ url_for('add_to_cart', pid=product.id) }}">Add to Cart</a>
+</div>
+
+</body>
+</html>

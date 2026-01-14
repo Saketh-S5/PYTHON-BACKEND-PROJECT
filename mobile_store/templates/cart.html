@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef1f5;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #0077ff;
+            padding: 15px 30px;
+            color: white;
+            font-size: 24px;
+        }
+        .container {
+            padding: 30px;
+            width: 75%;
+            margin: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+        }
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #f1f1f1;
+        }
+        img {
+            width: 80px;
+            height: 90px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        .total-section {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .btn {
+            padding: 12px 20px;
+            text-decoration: none;
+            background: #0077ff;
+            color: white;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: #005fcc;
+        }
+        .back-btn {
+            margin-right: 15px;
+            background: #333;
+        }
+        .back-btn:hover {
+            background: black;
+        }
+        .remove-btn {
+            background: #dc3545 !important;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+        .remove-btn:hover {
+            background: #c82333 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    🛒 Your Cart
+</header>
+
+<div class="container">
+
+    {% if cart|length == 0 %}
+        <h2>Your cart is empty.</h2>
+        <a href="{{ url_for('home') }}" class="btn back-btn">⬅ Back to Home</a>
+    {% else %}
+
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Image</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+
+            {% for item in cart %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td><img src="/static/images/{{ item.image }}" alt="{{ item.name }}"></td>
+                <td>₹{{ item.price }}</td>
+                <td>
+                    <a href="{{ url_for('remove_from_cart', pid=item.id) }}" class="btn remove-btn">Remove</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="total-section">
+            Total: ₹{{ total }}
+        </div>
+
+        <div style="margin-top: 20px; text-align: right;">
+            <a href="{{ url_for('home') }}" class="btn back-btn">⬅ Continue Shopping</a>
+            <a href="{{ url_for('checkout') }}" class="btn">Proceed to Checkout ➜</a>
+        </div>
+
+    {% endif %}
+</div>
+
+</body>
+</html>

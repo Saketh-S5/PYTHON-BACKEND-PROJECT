@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UPI Payment</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; text-align: center; }
+        .box {
+            background: white; width: 400px;
+            margin: auto; margin-top: 50px;
+            padding: 20px; border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        img { width: 250px; margin-top: 20px; }
+        button {
+            padding: 12px 20px;
+            margin-top: 20px;
+            background: green; color: white;
+            border: none; border-radius: 6px;
+            cursor: pointer; font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Scan to Pay</h2>
+    <p>Amount: ₹{{ amount }}</p>
+
+    <img src="{{ url_for('static', filename=qr) }}">
+
+    <p>Use any UPI app (GPay, PhonePe, Paytm)</p>
+
+    <a href="{{ url_for('upi_processing') }}">
+
+        <button>Payment Done</button>
+    </a>
+</div>
+
+</body>
+</html>

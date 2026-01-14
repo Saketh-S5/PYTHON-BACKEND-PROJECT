@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mobile Store - Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef1f5;
+        }
+
+        header {
+            background: #0077ff;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand {
+            font-weight: bold;
+            font-size: 22px;
+            white-space: nowrap;
+        }
+
+        .search-form {
+            flex: 1;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            max-width: 500px;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+        }
+
+        .search-form button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #333;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .search-form button:hover {
+            background: black;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            white-space: nowrap;
+        }
+
+        .header-right a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .header-right .logout-link {
+            color: #FFD700;
+        }
+
+        .header-right .logout-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .header-right .cart-link {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .header-right .cart-link:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        .card img {
+            width: 160px;
+            height: 180px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .price {
+            font-size: 18px;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: block;
+            padding: 10px;
+            margin-top: 8px;
+            background: #0077ff;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #005fcc;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        @media (max-width: 1200px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+            }
+            .search-form {
+                order: 3;
+                width: 100%;
+                margin-top: 10px;
+            }
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">📱 Mobile Store</div>
+
+    <form action="{{ url_for('search') }}" method="GET" class="search-form">
+        <input type="text" 
+               name="query" 
+               placeholder="Search mobiles..."
+               required>
+        <button type="submit">🔍 Search</button>
+    </form>
+
+    <div class="header-right">
+        <span>Welcome, <strong>{{ user }}</strong></span>
+        <a href="{{ url_for('cart') }}" class="cart-link">🛒 Cart</a>
+        <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+    </div>
+</header>
+
+<div class="container">
+    <h2>Available Mobiles</h2>
+
+    <div class="grid">
+        {% for p in products %}
+        <div class="card">
+            <img src="/static/images/{{ p.image }}" alt="{{ p.name }}">
+            <h3>{{ p.name }}</h3>
+            <p class="price">₹{{ p.price }}</p>
+
+            <a class="btn" href="{{ url_for('product_details', id=p.id) }}">View Specs</a>
+            <a class="btn" href="{{ url_for('add_to_cart', pid=p.id) }}">Add to Cart</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

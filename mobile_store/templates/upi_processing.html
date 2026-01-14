@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Processing UPI Payment</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef3ff;
+            text-align: center;
+            padding-top: 150px;
+        }
+        .loader {
+            margin: auto;
+            border: 8px solid #cccccc;
+            border-top: 8px solid #28a745;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        h2 {
+            margin-top: 20px;
+            color: #28a745;
+        }
+    </style>
+
+    <script>
+        setTimeout(function() {
+            window.location.href = "/upi_success";
+        }, 3000);
+    </script>
+
+</head>
+<body>
+
+<div class="loader"></div>
+<h2>Verifying UPI Payment...</h2>
+<p>Please wait a few seconds.</p>
+
+</body>
+</html>

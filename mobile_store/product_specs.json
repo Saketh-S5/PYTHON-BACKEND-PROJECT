@@ -1,0 +1,171 @@
+{
+    "Asus ROG Phone 7": {
+        "Processor": "Snapdragon 8+ Gen 2",
+        "RAM": "16 GB",
+        "Storage": "256 GB",
+        "Camera": "50MP + 13MP + 8MP",
+        "Battery": "6000 mAh",
+        "Display": "6.78 inch AMOLED 165Hz",
+        "OS": "Android 14"
+    },
+    
+    "Realme GT 6t": {
+        "Processor": "Snapdragon 7+ Gen 3",
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Camera": "50MP + 8MP",
+        "Battery": "5500 mAh",
+        "Display": "6.78 inch AMOLED 120Hz",
+        "OS": "Android 14"
+    },
+
+    "Realme GT 6": {
+        "Processor": "Snapdragon 8 Gen 2 Leading Version",
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Camera": "50MP + 8MP",
+        "Battery": "5000 mAh",
+        "Display": "6.74 inch AMOLED 120Hz",
+        "OS": "Android 13"
+    },
+
+    "iPhone 15 Pro": {
+        "Processor": "A17 Pro",
+        "RAM": "8 GB",
+        "Storage": "128 GB",
+        "Camera": "48MP Triple Camera",
+        "Battery": "3274 mAh",
+        "Display": "6.1 inch OLED 120Hz",
+        "OS": "iOS 17"
+    },
+
+    "OnePlus 12": {
+        "Processor": "Snapdragon 8 Gen 3",
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Camera": "50MP + 48MP + 64MP",
+        "Battery": "5400 mAh",
+        "Display": "6.82 inch AMOLED 120Hz",
+        "OS": "Android 14"
+    },
+
+    "Samsung Galaxy S24": {
+        "Processor": "Snapdragon 8 Gen 3",
+        "RAM": "8 GB",
+        "Storage": "256 GB",
+        "Camera": "50MP + 10MP + 12MP",
+        "Battery": "4000 mAh",
+        "Display": "6.2 inch AMOLED 120Hz",
+        "OS": "Android 14"
+    },
+
+    "Samsung Galaxy S24fe": {
+        "Processor": "Exynos 2400",
+        "RAM": "8 GB",
+        "Storage": "256 GB",
+        "Camera": "50MP + 12MP + 8MP",
+        "Battery": "4500 mAh",
+        "Display": "6.4 inch AMOLED 120Hz",
+        "OS": "Android 14"
+    },
+
+    "Vivo X100": {
+        "Processor": "Dimensity 9300",
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Camera": "50MP + 64MP + 50MP",
+        "Battery": "5000 mAh",
+        "Display": "6.78 inch AMOLED",
+        "OS": "Android 14"
+    },
+
+    "Oppo Find N2 Flip": {
+        "Processor": "Dimensity 9000+",
+        "RAM": "8 GB",
+        "Storage": "256 GB",
+        "Camera": "50MP + 8MP",
+        "Battery": "4300 mAh",
+        "Display": "6.8 inch Foldable AMOLED",
+        "OS": "Android 14"
+    },
+
+    "Google Pixel 8": {
+        "Processor": "Google Tensor G3",
+        "RAM": "8 GB",
+        "Storage": "128 GB",
+        "Camera": "50MP + 12MP",
+        "Battery": "4575 mAh",
+        "Display": "6.2 inch OLED 120Hz",
+        "OS": "Android 14"
+    },
+
+    "Xiomi 14": {
+        "Processor": "Snapdragon 8 Gen 3",
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Camera": "50MP Triple Camera",
+        "Battery": "4610 mAh",
+        "Display": "6.36 inch AMOLED",
+        "OS": "Android 14"
+    },
+
+    "Redmagic 9 pro": {
+        "Processor": "Snapdragon 8 Gen 3",
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Camera": "50MP + 50MP",
+        "Battery": "6500 mAh",
+        "Display": "6.8 inch AMOLED 120Hz",
+        "OS": "Android 14"
+    },
+
+    "iqoo 12": {
+        "Processor": "Snapdragon 8 Gen 3",
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Camera": "64MP + 50MP + 50MP",
+        "Battery": "5000 mAh",
+        "Display": "6.78 inch AMOLED",
+        "OS": "Android 14"
+    },
+
+    "OnePlus 11R 5G": {
+        "Processor": "Snapdragon 8 Gen 1 Leading Version",
+        "RAM": "8 GB",
+        "Storage": "128 GB",
+        "Camera": "50MP + 8MP + 2MP",
+        "Battery": "4500 mAh",
+        "Display": "6.7 inch AMOLED 120Hz",
+        "OS": "Android 13"
+    },
+
+    "Redmi Note 14 Pro Plus 5G": {
+        "Processor": "Snapdragon 7s Gen 2",
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Camera": "50MP + 8MP",
+        "Battery": "5000 mAh",
+        "Display": "6.67 inch AMOLED 120Hz",
+        "OS": "Android 14"
+    },
+
+    "Redmi Note 13 Pro+": {
+        "Processor": "MediaTek Helio G99",
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Camera": "200MP + 8MP + 2MP",
+        "Battery": "5000 mAh",
+        "Display": "6.67 inch AMOLED 120Hz",
+        "OS": "Android 13"
+    },
+
+    "Apple iPhone 15 plus": {
+        "Processor": "A16 Bionic",
+        "RAM": "6 GB",
+        "Storage": "128 GB",
+        "Camera": "48MP + 12MP",
+        "Battery": "3349 mAh",
+        "Display": "6.7 inch OLED 60Hz",
+        "OS": "iOS 17"
+    }
+}

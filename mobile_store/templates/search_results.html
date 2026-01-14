@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <style>
+        body { font-family: Arial; background: #eef1f5; }
+        .container { padding: 20px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .card img {
+            width: 150px;
+            height: 160px;
+            object-fit: contain;
+        }
+        .btn {
+            padding: 8px;
+            background: #0077ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Search Results for "{{ query }}"</h2>
+
+    {% if products %}
+    <div class="grid">
+        {% for p in products %}
+        <div class="card">
+            <img src="/static/images/{{ p.image }}">
+            <h3>{{ p.name }}</h3>
+            <p>₹{{ p.price }}</p>
+
+            <a class="btn" href="{{ url_for('product_details', id=p.id) }}">View Specs</a>
+            <a class="btn" href="{{ url_for('add_to_cart', pid=p.id) }}">Add to Cart</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p>No products found.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
